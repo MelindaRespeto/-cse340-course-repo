@@ -23,3 +23,12 @@ const createUser = async (name, email, passwordHash) => {
 };
 
 export { createUser };
+export const getAllUsers = async () => {
+    const result = await db.query(`
+    SELECT u.user_id, u.name, u.email, r.role_name
+    FROM public.users u
+    JOIN public.roles r ON u.role_id = r.role_id
+    ORDER BY u.name
+  `);
+    return result.rows;
+};
