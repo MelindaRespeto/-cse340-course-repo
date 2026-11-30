@@ -32,3 +32,14 @@ export const getAllUsers = async () => {
   `);
     return result.rows;
 };
+const findUserByEmail = async (email) => {
+    const result = await db.query(`
+        SELECT u.user_id, u.name, u.email, u.password_hash, r.role_name
+        FROM public.users u
+        JOIN public.roles r ON u.role_id = r.role_id
+        WHERE u.email = $1
+    `, [email]);
+    return result.rows[0] || null;
+};
+
+export { createUser, getAllUsers, findUserByEmail };
