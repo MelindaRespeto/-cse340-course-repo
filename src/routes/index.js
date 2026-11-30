@@ -75,3 +75,5 @@ router.get('/register', showUserRegistrationForm);
 router.post('/register', processUserRegistrationForm);
 
 export default router;
+import { showUsersPage } from '../controllers/users.js';
+router.get('/users', showUsersPage);

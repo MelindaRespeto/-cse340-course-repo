@@ -24,3 +24,9 @@ const processUserRegistrationForm = async (req, res) => {
 };
 
 export { showUserRegistrationForm, processUserRegistrationForm };
+import { getAllUsers } from '../models/users.js';
+
+export const showUsersPage = async (req, res) => {
+    const users = await getAllUsers();
+    res.render('users', { title: 'Users', users });
+};
