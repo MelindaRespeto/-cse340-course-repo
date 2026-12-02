@@ -1,4 +1,3 @@
-
 import 'dotenv/config';
 import express from 'express';
 import path from 'path';
@@ -39,7 +38,7 @@ app.use((req, res, next) => {
 // Read form data into req.body
 app.use(express.urlencoded({ extended: true }));
 
-// ===== 2b: Sessions and flash messages (goes here) =====
+// ===== 2b: Sessions and flash messages =====
 app.use(session({
   secret: process.env.SESSION_SECRET || 'dev-secret-change-me',
   resave: false,
@@ -47,12 +46,13 @@ app.use(session({
 }));
 app.use(flash());
 
-// Make flash messages available to all templates
+// Make flash messages and the logged-in user available to all templates
 app.use((req, res, next) => {
   res.locals.messages = {
     error: req.flash('error'),
     success: req.flash('success')
   };
+  res.locals.user = req.session.user || null;
   next();
 });
 // ===== end of 2b =====

@@ -30,8 +30,14 @@ import {
 } from '../controllers/categories.js';
 import {
     showUserRegistrationForm,
-    processUserRegistrationForm
+    processUserRegistrationForm,
+    showLoginForm,
+    processLogin,
+    processLogout,
+    showDashboard,
+    showUsersPage
 } from '../controllers/users.js';
+import { requireLogin, requireRole } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -74,6 +80,13 @@ router.post('/edit-category/:id', categoryValidation, processEditCategoryForm);
 router.get('/register', showUserRegistrationForm);
 router.post('/register', processUserRegistrationForm);
 
+// Login and logout
+router.get('/login', showLoginForm);
+router.post('/login', processLogin);
+router.get('/logout', processLogout);
+
+// Protected routes
+router.get('/dashboard', requireLogin, showDashboard);
+router.get('/users', requireLogin, requireRole('admin'), showUsersPage);
+
 export default router;
-import { showUsersPage } from '../controllers/users.js';
-router.get('/users', showUsersPage);

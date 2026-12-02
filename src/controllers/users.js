@@ -1,45 +1,69 @@
-import db from '../../database/index.js';
+import bcrypt from 'bcrypt';
+import { createUser, getAllUsers, findUserByEmail } from '../models/users.js';
 
-const createUser = async (name, email, passwordHash) => {
-    const default_role = 'user';
-    const query = `
-        INSERT INTO users (name, email, password_hash, role_id) 
-        VALUES ($1, $2, $3, (SELECT role_id FROM roles WHERE role_name = $4)) 
-        RETURNING user_id
-    `;
-    const queryParams = [name, email, passwordHash, default_role];
+const showUserRegistrationForm = (req, res) => {
+    res.render('register', { title: 'Register' });
+};
 
-    const result = await db.query(query, queryParams);
+const processUserRegistrationForm = async (req, res) => {
+    const { name, email, password } = req.body;
 
-    if (result.rows.length === 0) {
-        throw new Error('Failed to create user');
+    try {
+        // Hash the password before saving it
+        const passwordHash = await bcrypt.hash(password, 10);
+
+        // Save the new user in the database
+        const userId = await createUser(name, email, passwordHash);
+
+        console.log('Registered user ID:', userId);
+        res.redirect('/login');
+    } catch (error) {
+        console.error('Error registering user:', error);
+        res.status(500).send('Registration failed. Please try again.');
+    }
+};
+
+const showLoginForm = (req, res) => {
+    res.render('login', { title: 'Login' });
+};
+
+const processLogin = async (req, res) => {
+    const { email, password } = req.body;
+    const user = await findUserByEmail(email);
+
+    if (!user || !(await bcrypt.compare(password, user.password_hash))) {
+        req.flash('error', 'Invalid email or password.');
+        return res.redirect('/login');
     }
 
-    if (process.env.ENABLE_SQL_LOGGING === 'true') {
-        console.log('Created new user with ID:', result.rows[0].user_id);
-    }
-
-    return result.rows[0].user_id;
+    req.session.user = {
+        id: user.user_id,
+        name: user.name,
+        email: user.email,
+        role: user.role_name
+    };
+    res.redirect('/dashboard');
 };
 
-const getAllUsers = async () => {
-    const result = await db.query(`
-        SELECT u.user_id, u.name, u.email, r.role_name
-        FROM public.users u
-        JOIN public.roles r ON u.role_id = r.role_id
-        ORDER BY u.name
-    `);
-    return result.rows;
+const processLogout = (req, res) => {
+    req.session.destroy(() => res.redirect('/login'));
 };
 
-const findUserByEmail = async (email) => {
-    const result = await db.query(`
-        SELECT u.user_id, u.name, u.email, u.password_hash, r.role_name
-        FROM public.users u
-        JOIN public.roles r ON u.role_id = r.role_id
-        WHERE u.email = $1
-    `, [email]);
-    return result.rows[0] || null;
+const showDashboard = (req, res) => {
+    res.render('dashboard', { title: 'Dashboard' });
 };
 
-export { createUser, getAllUsers, findUserByEmail };
+const showUsersPage = async (req, res) => {
+    const users = await getAllUsers();
+    res.render('users', { title: 'Users', users });
+};
+
+export {
+    showUserRegistrationForm,
+    processUserRegistrationForm,
+    showLoginForm,
+    processLogin,
+    processLogout,
+    showDashboard,
+    showUsersPage
+};
