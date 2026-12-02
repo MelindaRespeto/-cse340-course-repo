@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+    <%- include('partials/flash') %>
+
+        <h1>Dashboard</h1>
+        <p>Welcome, <%= user.name %>!</p>
+
+        <% if (user.role==='admin' ) { %>
+            <p><a href="/users">View all users</a></p>
+            <% } %>
+
+                <%- include('partials/footer') %>

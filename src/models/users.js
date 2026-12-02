@@ -1,4 +1,4 @@
-import db from '../../database/index.js'
+import db from '../../database/index.js';
 
 const createUser = async (name, email, passwordHash) => {
     const default_role = 'user';
@@ -22,16 +22,16 @@ const createUser = async (name, email, passwordHash) => {
     return result.rows[0].user_id;
 };
 
-export { createUser };
-export const getAllUsers = async () => {
+const getAllUsers = async () => {
     const result = await db.query(`
-    SELECT u.user_id, u.name, u.email, r.role_name
-    FROM public.users u
-    JOIN public.roles r ON u.role_id = r.role_id
-    ORDER BY u.name
-  `);
+        SELECT u.user_id, u.name, u.email, r.role_name
+        FROM public.users u
+        JOIN public.roles r ON u.role_id = r.role_id
+        ORDER BY u.name
+    `);
     return result.rows;
 };
+
 const findUserByEmail = async (email) => {
     const result = await db.query(`
         SELECT u.user_id, u.name, u.email, u.password_hash, r.role_name
