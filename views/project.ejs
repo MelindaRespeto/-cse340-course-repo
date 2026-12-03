@@ -17,8 +17,12 @@
         <p><strong>Date:</strong>
             <%= project.project_date.toLocaleDateString() %>
         </p>
-
-        <p><strong>Categories:</strong></p>
+<% if (user) { %>
+    <form method="POST" action="/project/<%= project.project_id %>/volunteer">
+        <button type="submit">Volunteer</button>
+    </form>
+<% } %>
+        <p><strong>Categories:</strong></p>node --check src/controllers/volunteers.js
         <% if (categories.length===0) { %>
             <p>No categories assigned yet.</p>
             <% } else { %>

@@ -37,6 +37,7 @@ import {
     showDashboard,
     showUsersPage
 } from '../controllers/users.js';
+import { processVolunteer } from '../controllers/volunteers.js';
 import { requireLogin, requireRole } from '../middleware/auth.js';
 
 const router = express.Router();
@@ -88,5 +89,8 @@ router.get('/logout', processLogout);
 // Protected routes
 router.get('/dashboard', requireLogin, showDashboard);
 router.get('/users', requireLogin, requireRole('admin'), showUsersPage);
+
+// Volunteer for a project (logged-in users only)
+router.post('/project/:id/volunteer', requireLogin, processVolunteer);
 
 export default router;
