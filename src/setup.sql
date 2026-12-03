@@ -2,7 +2,7 @@
 -- Drop existing tables (so this file can be re-run)
 -- Order matters: drop tables that depend on others first
 -- ========================================
-DROP TABLE IF EXISTS public.volunteer;
+DROP TABLE IF EXISTS volunteer;
 DROP TABLE IF EXISTS public.users;
 DROP TABLE IF EXISTS public.roles;
 DROP TABLE IF EXISTS public.project_category;
@@ -58,20 +58,6 @@ CREATE TABLE public.users (
     password_hash VARCHAR(255) NOT NULL,
     role_id INTEGER REFERENCES public.roles(role_id),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- ========================================
--- Create table: Volunteer (links users to projects)
--- A user can volunteer for many projects, and a project can have many volunteers.
--- Must be created after users and project (it references both).
--- The composite primary key prevents the same user from volunteering
--- for the same project twice.
--- ========================================
-CREATE TABLE public.volunteer (
-    user_id INT NOT NULL REFERENCES public.users(user_id) ON DELETE CASCADE,
-    project_id INT NOT NULL REFERENCES public.project(project_id) ON DELETE CASCADE,
-    volunteered_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (user_id, project_id)
 );
 
 -- ========================================
