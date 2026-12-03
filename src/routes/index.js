@@ -37,7 +37,7 @@ import {
     showDashboard,
     showUsersPage
 } from '../controllers/users.js';
-import { processVolunteer } from '../controllers/volunteers.js';
+import { processVolunteer, processRemoveVolunteer } from '../controllers/volunteers.js';
 import { requireLogin, requireRole } from '../middleware/auth.js';
 
 const router = express.Router();
@@ -92,5 +92,8 @@ router.get('/users', requireLogin, requireRole('admin'), showUsersPage);
 
 // Volunteer for a project (logged-in users only)
 router.post('/project/:id/volunteer', requireLogin, processVolunteer);
+
+// Remove yourself as a volunteer (logged-in users only)
+router.post('/project/:id/unvolunteer', requireLogin, processRemoveVolunteer);
 
 export default router;

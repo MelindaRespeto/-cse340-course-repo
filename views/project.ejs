@@ -17,26 +17,35 @@
         <p><strong>Date:</strong>
             <%= project.project_date.toLocaleDateString() %>
         </p>
-<% if (user) { %>
-    <form method="POST" action="/project/<%= project.project_id %>/volunteer">
-        <button type="submit">Volunteer</button>
-    </form>
-<% } %>
-        <p><strong>Categories:</strong></p>node --check src/controllers/volunteers.js
-        <% if (categories.length===0) { %>
-            <p>No categories assigned yet.</p>
-            <% } else { %>
-                <ul class="tag-list">
-                    <% categories.forEach((category)=> { %>
-                        <li>
-                            <a href="/category/<%= category.category_id %>">
-                                <%= category.name %>
-                            </a>
-                        </li>
-                        <% }); %>
-                </ul>
-                <% } %>
 
-                    <p><a href="/projects">&larr; Back to all projects</a></p>
+        <% if (user) { %>
+            <% if (volunteering) { %>
+                <p><strong>You are volunteering for this project.</strong></p>
+                <form method="POST" action="/project/<%= project.project_id %>/unvolunteer">
+                    <button type="submit">Remove me as a volunteer</button>
+                </form>
+                <% } else { %>
+                    <form method="POST" action="/project/<%= project.project_id %>/volunteer">
+                        <button type="submit">Volunteer</button>
+                    </form>
+                    <% } %>
+                        <% } %>
 
-                    <%- include('partials/footer') %>
+                            <p><strong>Categories:</strong></p>
+                            <% if (categories.length===0) { %>
+                                <p>No categories assigned yet.</p>
+                                <% } else { %>
+                                    <ul class="tag-list">
+                                        <% categories.forEach((category)=> { %>
+                                            <li>
+                                                <a href="/category/<%= category.category_id %>">
+                                                    <%= category.name %>
+                                                </a>
+                                            </li>
+                                            <% }); %>
+                                    </ul>
+                                    <% } %>
+
+                                        <p><a href="/projects">&larr; Back to all projects</a></p>
+
+                                        <%- include('partials/footer') %>
