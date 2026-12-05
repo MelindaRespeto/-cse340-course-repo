@@ -5,7 +5,17 @@ export const requireLogin = (req, res, next) => {
 };
 
 export const requireRole = (role) => (req, res, next) => {
-    if (req.session.user?.role === role) return next();
-    req.flash('error', 'You do not have permission to view that page.');
-    res.redirect('/dashboard');
+    // Not logged in: send to the login page
+    if (!req.session.user) {
+        req.flash('error', 'You must be logged in to access this page.');
+        return res.redirect('/login');
+    }
+
+    // Logged in but wrong role: send to the dashboard
+    if (req.session.user.role !== role) {
+        req.flash('error', 'You do not have permission to access this page.');
+        return res.redirect('/dashboard');
+    }
+
+    next();
 };

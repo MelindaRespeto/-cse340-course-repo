@@ -2,6 +2,7 @@ import { body, validationResult } from 'express-validator';
 import { getAllProjects, getProjectById, createProject, updateProject } from '../models/projects.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js';
+import { isVolunteer } from '../models/volunteers.js';
 
 // Validation rules for the project form
 const projectValidation = [
@@ -52,7 +53,14 @@ const showProjectDetailsPage = async (req, res) => {
         return res.status(404).send('Project not found');
     }
     const categories = await getCategoriesByProjectId(req.params.id);
-    res.render('project', { title: project.title, project, categories });
+
+    // Only look this up for logged-in users
+    let volunteering = false;
+    if (req.session.user) {
+        volunteering = await isVolunteer(req.session.user.id, project.project_id);
+    }
+
+    res.render('project', { title: project.title, project, categories, volunteering });
 };
 
 const showNewProjectForm = async (req, res) => {
