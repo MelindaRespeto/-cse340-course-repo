@@ -1,10 +1,9 @@
 <%- include('partials/header') %>
-
-    <h2>
-        <%= title %>
-    </h2>
-
     <%- include('partials/flash') %>
+
+        <h2>
+            <%= title %>
+        </h2>
 
         <ul class="item-list">
             <% categories.forEach((category)=> { %>
@@ -18,6 +17,8 @@
                 <% }); %>
         </ul>
 
-        <p><a href="/new-category">Add a new category</a></p>
+        <% if (user && user.role==='admin' ) { %>
+            <p><a href="/new-category">Add a new category</a></p>
+            <% } %>
 
-        <%- include('partials/footer') %>
+                <%- include('partials/footer') %>
