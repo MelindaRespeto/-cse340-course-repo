@@ -1,30 +1,33 @@
 <%- include('partials/header') %>
+    <%- include('partials/flash') %>
 
-    <h2>
-        <%= title %>
-    </h2>
+        <h2>
+            <%= title %>
+        </h2>
 
-    <div class="card-grid">
-        <% organizations.forEach((organization)=> { %>
-            <div class="card">
-                <img src="/images/<%= organization.logo_filename %>" alt="<%= organization.name %> logo">
-                <h3>
-                    <a href="/organization/<%= organization.organization_id %>">
-                        <%= organization.name %>
-                    </a>
-                </h3>
-                <p>
-                    <%= organization.description %>
-                </p>
-                <p>
-                    <a href="mailto:<%= organization.contact_email %>">
-                        <%= organization.contact_email %>
-                    </a>
-                </p>
-            </div>
-            <% }); %>
-    </div>
+        <div class="card-grid">
+            <% organizations.forEach((organization)=> { %>
+                <div class="card">
+                    <img src="/images/<%= organization.logo_filename %>" alt="<%= organization.name %> logo">
+                    <h3>
+                        <a href="/organization/<%= organization.organization_id %>">
+                            <%= organization.name %>
+                        </a>
+                    </h3>
+                    <p>
+                        <%= organization.description %>
+                    </p>
+                    <p>
+                        <a href="mailto:<%= organization.contact_email %>">
+                            <%= organization.contact_email %>
+                        </a>
+                    </p>
+                </div>
+                <% }); %>
+        </div>
 
-    <p><a href="/new-organization">Add a new organization</a></p>
+        <% if (user && user.role==='admin' ) { %>
+            <p><a href="/new-organization">Add a new organization</a></p>
+            <% } %>
 
-    <%- include('partials/footer') %>
+                <%- include('partials/footer') %>

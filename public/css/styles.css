@@ -132,3 +132,60 @@ header img {
     border-radius: 4px;
     margin-bottom: 1rem;
 }
+
+/* Login and register forms: keep them a sensible width */
+.auth-form {
+    max-width: 400px;
+    width: 100%;
+}
+
+.auth-form .form-group {
+    display: block;
+}
+
+.auth-form label {
+    display: block;
+    width: auto;
+    padding-top: 0;
+    margin-bottom: 0.25rem;
+}
+
+.auth-form input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem;
+}
+
+/* Small screens: stack every form's label above its field */
+@media (max-width: 600px) {
+    main {
+        padding: 1rem;
+    }
+
+    header {
+        padding: 1rem;
+    }
+
+    nav a {
+        display: inline-block;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-group {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .form-group label {
+        width: auto;
+        padding-top: 0;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
